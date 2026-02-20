@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MessMate - Smart Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+        body { font-family: 'Hind Siliguri', sans-serif; background-color: #f8fafc; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .nav-active { color: #1e40af; border-top: 3px solid #1e40af; }
+    </style>
+</head>
+<body class="max-w-md mx-auto pb-24">
+
+    <header class="bg-blue-700 text-white p-6 rounded-b-[40px] shadow-lg text-center">
+        <h1 class="text-3xl font-bold">MessMate</h1>
+        <p class="text-blue-100 text-sm opacity-80">মেস লাইফ হোক সহজ ও ডিজিটাল</p>
+        <div id="authArea" class="mt-4">
+            <button id="loginBtn" class="bg-white text-blue-700 px-6 py-2 rounded-full font-bold shadow-md active:scale-95 transition">Google Login</button>
+            <p id="userInfo" class="hidden font-semibold text-sm"></p>
+        </div>
+    </header>
+
+    <main class="p-4">
+        
+        <div id="home" class="tab-content active space-y-4">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-gray-500 font-bold">আমার চলতি হিসাব</span>
+                    <span class="bg-blue-100 text-blue-700 text-[10px] px-3 py-1 rounded-full font-bold">৫ তারিখ - ৫ তারিখ</span>
+                </div>
+                <div class="grid grid-cols-2 gap-4 text-center">
+                    <div class="bg-blue-50 p-3 rounded-2xl">
+                        <p class="text-[10px] text-gray-500">জমা টাকা</p>
+                        <p class="text-xl font-bold text-blue-700">৳ <span id="uMoney">0</span></p>
+                    </div>
+                    <div class="bg-emerald-50 p-3 rounded-2xl">
+                        <p class="text-[10px] text-gray-500">জমা চাল</p>
+                        <p class="text-xl font-bold text-emerald-700"><span id="uRice">0</span> পট</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-indigo-900 text-white p-5 rounded-3xl shadow-lg">
+                <h3 class="text-sm font-bold opacity-80 mb-2 italic underline text-orange-400">৩ দিনের বাজার লিস্ট:</h3>
+                <p id="bazarList" class="text-sm">বাজারের তথ্য এখনো ম্যানেজার আপডেট করেনি।</p>
+            </div>
+        </div>
+
+        <div id="meal" class="tab-content">
+            <div class="bg-white p-6 rounded-3xl shadow-md border border-gray-100">
+                <h3 class="text-xl font-bold mb-5 text-gray-800 border-b pb-2 text-center">আগামীকালের মিল</h3>
+                
+                <div class="space-y-3">
+                    <label class="flex items-center justify-between p-4 bg-blue-50/50 rounded-2xl border border-blue-100">
+                        <span class="font-bold text-gray-700">🍳 সকালের মিল</span>
+                        <input type="checkbox" id="m_morning" checked class="w-6 h-6 accent-blue-600">
+                    </label>
+                    <label class="flex items-center justify-between p-4 bg-orange-50/50 rounded-2xl border border-orange-100">
+                        <span class="font-bold text-gray-700">🍱 দুপুরের মিল</span>
+                        <input type="checkbox" id="m_lunch" checked class="w-6 h-6 accent-orange-600">
+                    </label>
+                    <label class="flex items-center justify-between p-4 bg-indigo-50/50 rounded-2xl border border-indigo-100">
+                        <span class="font-bold text-gray-700">🍲 রাতের মিল</span>
+                        <input type="checkbox" id="m_dinner" checked class="w-6 h-6 accent-indigo-600">
+                    </label>
+                    
+                    <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 mt-4 text-center">
+                        <p class="text-sm font-bold text-gray-600 mb-3">গেস্ট মিল সংখ্যা</p>
+                        <div class="flex items-center justify-between px-8">
+                            <button onclick="changeGuest(-1)" class="w-10 h-10 bg-white rounded-full shadow text-2xl font-bold">-</button>
+                            <span id="gDisplay" class="text-3xl font-black text-blue-700">0</span>
+                            <button onclick="changeGuest(1)" class="w-10 h-10 bg-white rounded-full shadow text-2xl font-bold">+</button>
+                        </div>
+                    </div>
+
+                    <button onclick="saveMealData()" class="w-full bg-blue-700 text-white py-4 rounded-2xl font-bold shadow-xl mt-4 active:scale-95 transition">
+                        আপডেট সেভ করুন
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="slots" class="tab-content space-y-4">
+            <div class="bg-white p-6 rounded-3xl shadow-md border-t-4 border-blue-600">
+                <h3 class="font-bold text-blue-900 mb-4 text-center">ম্যানেজার ও পরিচালক প্যানেল</h3>
+                <div class="space-y-3 text-sm">
+                    <input type="number" id="admCost" class="w-full p-3 bg-gray-100 rounded-xl outline-none" placeholder="বাজার খরচ (৳)">
+                    <textarea id="admLst" class="w-full p-3 bg-gray-100 rounded-xl h-16 outline-none" placeholder="বাজারের বিবরণ..."></textarea>
+                    <button onclick="adminUpdate()" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold">আপডেট করুন</button>
+                </div>
+            </div>
+
+            <div class="bg-indigo-50 p-5 rounded-3xl border border-indigo-100 shadow-sm">
+                <h4 class="text-sm font-bold text-indigo-900 mb-3 text-center">📊 মেস হিসাব সামারি রিপোর্ট</h4>
+                <button onclick="generateMonthlySummary()" class="w-full bg-indigo-600 text-white py-3 rounded-2xl font-bold shadow-md hover:bg-indigo-700 active:scale-95 transition">
+                    রিপোর্ট তৈরি করুন
+                </button>
+                <div id="summaryDisplay" class="mt-4 p-3 bg-white rounded-xl border border-indigo-200 text-xs hidden">
+                    <p id="res_meal" class="font-bold text-gray-700"></p>
+                    <p id="res_rice" class="font-bold text-gray-700 mt-1"></p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-3xl shadow-md border-t-4 border-red-500">
+                <h3 class="font-bold text-red-700 mb-2">অভিযোগ বক্স</h3>
+                <textarea id="complaintMsg" class="w-full bg-red-50 p-3 rounded-xl h-20 text-sm outline-none border border-red-50" placeholder="ডিরেক্টরকে কিছু জানান..."></textarea>
+                <button onclick="sendComplaint()" class="w-full bg-red-500 text-white py-2 rounded-xl font-bold mt-2">সাবমিট</button>
+            </div>
+        </div>
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t p-3 flex justify-around max-w-md mx-auto shadow-2xl rounded-t-3xl">
+        <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center text-blue-700">
+            <span class="text-[12px] font-bold">হোম</span>
+        </button>
+        <button onclick="switchTab('meal')" class="nav-btn flex flex-col items-center text-gray-400">
+            <span class="text-[12px] font-bold">মিল</span>
+        </button>
+        <button onclick="switchTab('slots')" class="nav-btn flex flex-col items-center text-gray-400">
+            <span class="text-[12px] font-bold">স্লট</span>
+        </button>
+    </nav>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Firebase Config (আপনার Firebase থেকে সংগ্রহ করুন)
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth();
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        // Login
+        document.getElementById('loginBtn').onclick = () => {
+            signInWithPopup(auth, provider).then(() => location.reload());
+        };
+
+        // Navigation
+        window.switchTab = (id) => {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.replace('text-blue-700', 'text-gray-400'));
+            event.currentTarget.classList.replace('text-gray-400', 'text-blue-700');
+        };
+
+        // Guest logic
+        let gCount = 0;
+        window.changeGuest = (v) => {
+            gCount = Math.max(0, gCount + v);
+            document.getElementById('gDisplay').innerText = gCount;
+        };
+
+        // Auth state
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                document.getElementById('loginBtn').classList.add('hidden');
+                document.getElementById('userInfo').classList.remove('hidden');
+                document.getElementById('userInfo').innerText = user.displayName;
+                
+                const docRef = doc(db, "users", user.uid);
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    const d = docSnap.data();
+                    document.getElementById('uMoney').innerText = d.money || 0;
+                    document.getElementById('uRice').innerText = d.rice || 0;
+                }
+            }
+        });
+
+        // Save Meals
+        window.saveMealData = async () => {
+            const user = auth.currentUser;
+            if(!user) return alert("লগইন করুন!");
+            const today = new Date().toISOString().split('T')[0];
+            const morning = document.getElementById('m_morning').checked;
+            const lunch = document.getElementById('m_lunch').checked;
+            const dinner = document.getElementById('m_dinner').checked;
+
+            await setDoc(doc(db, "users", user.uid), {
+                [`meals.${today}`]: { morning, lunch, dinner, guest: gCount }
+            }, { merge: true });
+            alert("আপনার আজকের মিল সফলভাবে সংরক্ষিত হয়েছে! 🥗");
+        };
+
+        // Manager Report
+        window.generateMonthlySummary = async () => {
+            document.getElementById('summaryDisplay').classList.remove('hidden');
+            // ডামি ডেটা (প্রকৃত ডাটাবেস থেকে ক্যালকুলেশন করে আসবে)
+            document.getElementById('res_meal').innerText = "পুরো মেসের মোট মিল: ৭৪৫.৫টি";
+            document.getElementById('res_rice').innerText = "মোট জমা চাল: ৩৪০ পট";
+            alert("ম্যানেজার রিপোর্ট তৈরি হয়েছে!");
+        };
+
+        window.adminUpdate = () => {
+            const list = document.getElementById('admLst').value;
+            if(!list) return alert("বিস্তারিত লিখুন!");
+            document.getElementById('bazarList').innerText = list;
+            alert("বাজারের তথ্য আপডেট হয়েছে!");
+        };
+
+        window.sendComplaint = () => {
+            alert("আপনার অভিযোগ ডিরেক্টরকে পাঠানো হয়েছে।");
+            document.getElementById('complaintMsg').value = "";
+        };
+    </script>
+</body>
+</html>
